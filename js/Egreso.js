@@ -1,4 +1,4 @@
-// Clase Egreso, hija de Dato
+
 class Egreso extends Dato {
     static contadorEgresos = 0;
 

@@ -1,4 +1,4 @@
-// Clase padre para el manejo de datos (descripción y valor)
+
 class Dato {
     constructor(descripcion, valor) {
         this._descripcion = descripcion;

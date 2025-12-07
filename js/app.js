@@ -1,4 +1,4 @@
-// ===================== ARREGLOS GLOBALES =====================
+
 const ingresos = [
     new Ingreso('Salario', 20000),
     new Ingreso('Venta auto', 50000)
@@ -9,7 +9,7 @@ const egresos = [
     new Egreso('Ropa', 800)
 ];
 
-// ===================== TOTALES =====================
+
 const totalIngresos = () => {
     let totalIngresos = 0;
     for (let ingreso of ingresos) {
@@ -26,7 +26,6 @@ const totalEgresos = () => {
     return totalEgresos;
 };
 
-// ===================== FORMATEO =====================
 const formatoMoneda = (valor) => {
     return valor.toLocaleString('es-MX', {
         style: 'currency',
@@ -42,7 +41,7 @@ const formatoPorcentaje = (valor) => {
     });
 };
 
-// ===================== CABECERO =====================
+
 const cargarCabecero = () => {
     const ingresosTotales = totalIngresos();
     const egresosTotales = totalEgresos();
@@ -55,7 +54,7 @@ const cargarCabecero = () => {
     document.getElementById('egresos').innerHTML = formatoMoneda(egresosTotales);
 };
 
-// ===================== LISTA DE INGRESOS =====================
+
 const cargarIngresos = () => {
     let ingresosHTML = '';
     for (let ingreso of ingresos) {
@@ -81,7 +80,6 @@ const crearIngresoHTML = (ingreso) => {
     return ingresoHTML;
 };
 
-// ===================== LISTA DE EGRESOS =====================
 const cargarEgresos = () => {
     let egresosHTML = '';
     for (let egreso of egresos) {
@@ -110,7 +108,7 @@ const crearEgresoHTML = (egreso) => {
     return egresoHTML;
 };
 
-// ===================== ELIMINAR =====================
+
 const eliminarIngreso = (id) => {
     const indiceEliminar = ingresos.findIndex(ingreso => ingreso.id === id);
     if (indiceEliminar >= 0) {
@@ -129,7 +127,6 @@ const eliminarEgreso = (id) => {
     }
 };
 
-// ===================== FORMULARIO: AGREGAR =====================
 const agregarDato = () => {
     const forma = document.getElementById('forma');
     const tipo = document.getElementById('tipo').value;
@@ -146,14 +143,14 @@ const agregarDato = () => {
             cargarEgresos();
         }
         cargarCabecero();
-        // limpiar formulario
+    
         forma.reset();
-        // mantener el tipo seleccionado como estaba
+        
         document.getElementById('tipo').value = tipo;
     }
 };
 
-// ===================== INICIO APP =====================
+
 const cargarApp = () => {
     cargarCabecero();
     cargarIngresos();
