@@ -257,32 +257,59 @@ h2 {
 .elemento:hover .elemento_valor { transform: translateX(-20px); }
 .elemento:hover .elemento_porcentaje { transform: translateX(-20px); }
 
+/* ===== AJUSTES RESPONSIVOS FINALES ===== */
+
+/* Evitar scroll horizontal en móvil */
+html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+/* Pantallas de 768px hacia abajo (celular) */
 @media (max-width: 768px) {
-    .presupuesto_titulo {
-        font-size: 1.5rem;
+
+    /* El contenedor ocupa todo el ancho disponible */
+    .contenedor {
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+        padding: 0 10px;
+        box-sizing: border-box;
     }
 
-    .presupuesto_valor {
-        font-size: 2.5rem;
-    }
-
-    .agregar_contenedor {
-        padding: 0 20px;
-    }
-
+    /* Ingresos y egresos uno debajo de otro, sin flotantes raros */
     .ingreso,
     .egreso {
-        width: 90%;
+        float: none;
+        width: 100%;
+        margin: 0 0 20px 0;
+    }
+
+    /* Cada renglón ocupa todo el ancho, sin salirse */
+    .elemento {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+
+/* Pantallas muy pequeñas (480px o menos) */
+@media (max-width: 480px) {
+
+    .cabecero {
+        padding-left: 10px;
+        padding-right: 10px;
+        box-sizing: border-box;
+    }
+
+    .presupuesto {
+        width: 100%;
+        max-width: 100%;
         margin: 0 auto;
     }
 
-    .elemento {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 5px;
-    }
-
-    .texto {
-        font-size: 1rem;
+    .presupuesto_ingreso,
+    .presupuesto_egreso {
+        width: 100%;
+        max-width: 100%;
     }
 }
