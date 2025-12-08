@@ -34,7 +34,7 @@ body {
     color: #fff;
     background: url(fondo.png), #7b4397;
     background: url(fondo.png), -webkit-gradient(linear, right top, left top, from(#7b4397), to(#dc2430));
-    background: url(fondo.png), linear-gradient(to left, #7b4397, #dc2430)
+    background: url(fondo.png), linear-gradient(to left, #7b4397, #dc2430);
 }
 
 .presupuesto {
@@ -106,6 +106,7 @@ body {
 }
 
 
+
 .agregar {
     padding: 14px;
     border-bottom: 1px solid #e7e7e7;
@@ -142,8 +143,8 @@ body {
     transition: border 0.3s;
 }
 
-.agregar_descripcion { width: 400px;}
-.agregar_valor { width: 100px;}
+.agregar_descripcion { width: 400px; }
+.agregar_valor { width: 100px; }
 
 .agregar_btn {
     font-size: 35px;
@@ -168,9 +169,13 @@ body {
 
 .agregar_btn:focus { outline: none; }
 
+
 .contenedor {
-    width: 860px;
+    width: 100%;
+    max-width: 860px;      
     margin: 60px auto;
+    padding: 0 10px;
+    box-sizing: border-box;
 }
 
 .ingreso {
@@ -193,6 +198,8 @@ h2 {
 
 .ingreso_titulo { color: #28B9B5; }
 .egreso_titulo { color: #FF5049; }
+
+/* ================= ELEMENTOS DE LISTAS ================= */
 
 .elemento {
     padding: 13px;
@@ -234,7 +241,6 @@ h2 {
     color: #FF5049;
 }
 
-
 .elemento_eliminar {
     float: left;
 }
@@ -257,27 +263,44 @@ h2 {
 .elemento:hover .elemento_valor { transform: translateX(-20px); }
 .elemento:hover .elemento_porcentaje { transform: translateX(-20px); }
 
-/* ===== AJUSTES RESPONSIVOS FINALES ===== */
-
-/* Evitar scroll horizontal en móvil */
 html, body {
     max-width: 100%;
     overflow-x: hidden;
 }
 
-/* Pantallas de 768px hacia abajo (celular) */
+
 @media (max-width: 768px) {
 
-    /* El contenedor ocupa todo el ancho disponible */
+
+    .agregar_contenedor {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .agregar_tipo,
+    .agregar_descripcion,
+    .agregar_valor {
+        width: 100%;
+        max-width: 100%;
+        margin-right: 0;
+    }
+
+    .agregar_btn {
+        margin-left: 0;
+    }
+
+
     .contenedor {
         width: 100%;
         max-width: 100%;
-        margin: 0;
+        margin: 30px 0;
         padding: 0 10px;
         box-sizing: border-box;
     }
 
-    /* Ingresos y egresos uno debajo de otro, sin flotantes raros */
+  
     .ingreso,
     .egreso {
         float: none;
@@ -285,14 +308,20 @@ html, body {
         margin: 0 0 20px 0;
     }
 
-    /* Cada renglón ocupa todo el ancho, sin salirse */
+
     .elemento {
         width: 100%;
         box-sizing: border-box;
     }
+
+
+    .elemento:hover .elemento_valor,
+    .elemento:hover .elemento_porcentaje {
+        transform: none;
+    }
 }
 
-/* Pantallas muy pequeñas (480px o menos) */
+
 @media (max-width: 480px) {
 
     .cabecero {
